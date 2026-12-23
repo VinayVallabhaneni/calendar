@@ -1,0 +1,25 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { --bg: 240 244 250; --card: 255 255 255; --ink: 22 30 62; --mute: 90 100 132; --line: 216 223 238;
+  --krishna: 35 66 160; --turmeric: 240 170 20; --kumkum: 190 35 66; --leaf: 25 125 90; color-scheme: light; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme='light']) { --bg: 11 15 34; --card: 21 28 56; --ink: 234 238 252; --mute: 158 168 202; --line: 46 56 96;
+  --krishna: 138 164 255; --turmeric: 255 193 61; --kumkum: 255 112 136; --leaf: 80 205 155; color-scheme: dark; } }
+:root[data-theme='dark'] { --bg: 11 15 34; --card: 21 28 56; --ink: 234 238 252; --mute: 158 168 202; --line: 46 56 96;
+  --krishna: 138 164 255; --turmeric: 255 193 61; --kumkum: 255 112 136; --leaf: 80 205 155; color-scheme: dark; }
+
+body { @apply bg-bg text-ink font-body antialiased; margin: 0; }
+:focus-visible { outline: 3px solid rgb(var(--turmeric)); outline-offset: 2px; }
+
+@layer components {
+  .card { @apply rounded-3xl border border-line bg-card p-4 shadow-lg shadow-krishna/5 sm:p-5; }
+  .field { @apply w-full min-w-0 rounded-xl border border-line bg-bg px-3 py-2 text-ink; }
+  .btn { @apply rounded-xl border border-line px-3 py-2 font-semibold transition hover:border-krishna; }
+  .btn-main { @apply rounded-xl bg-kumkum px-4 py-2 font-semibold text-card transition hover:brightness-110; }
+}
+
+body { background-image: radial-gradient(60rem 30rem at 100% 0, rgb(var(--turmeric) / .12), transparent), radial-gradient(50rem 30rem at 0 60%, rgb(var(--krishna) / .10), transparent); background-attachment: fixed; }
+.rain { background-image: repeating-linear-gradient(105deg, transparent 0 14px, rgb(220 235 255 / .35) 14px 15px, transparent 15px 31px); background-size: 200px 200px; animation: rain .5s linear infinite; }
+@keyframes rain { to { background-position: -54px 200px; } }
+@media (prefers-reduced-motion: reduce) { .rain { animation: none; } }
